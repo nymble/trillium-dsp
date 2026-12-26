@@ -98,14 +98,14 @@ impl HpcpExtractor {
                 let weight_energy = refined_mag * refined_mag;
 
                 // Cosine-squared weighting across bins within +/- 0.65 semitone.
-                for pc in 0..12 {
+                for (pc, bin) in chroma.iter_mut().enumerate() {
                     let mut dist = (pc_float - pc as f32).abs();
                     if dist > 6.0 {
                         dist = 12.0 - dist;
                     }
                     if dist < 0.65 {
                         let w = (0.5 * PI * (dist / 0.65)).cos();
-                        chroma[pc] += weight_energy * (w * w);
+                        *bin += weight_energy * (w * w);
                     }
                 }
             }

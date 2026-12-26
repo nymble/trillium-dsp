@@ -113,7 +113,7 @@ impl YinPitchTracker {
         let mut tau = tau_min;
         while tau <= tau_max {
             if self.diff_buf[tau] < self.threshold {
-                while tau + 1 <= tau_max && self.diff_buf[tau + 1] < self.diff_buf[tau] {
+                while tau < tau_max && self.diff_buf[tau + 1] < self.diff_buf[tau] {
                     tau += 1;
                 }
                 chosen_tau = Some(tau);
@@ -128,9 +128,9 @@ impl YinPitchTracker {
             None => {
                 let mut min_t = tau_min;
                 let mut min_v = self.diff_buf[tau_min];
-                for t in (tau_min + 1)..=tau_max {
-                    if self.diff_buf[t] < min_v {
-                        min_v = self.diff_buf[t];
+                for (t, &val) in self.diff_buf.iter().enumerate().take(tau_max + 1).skip(tau_min + 1) {
+                    if val < min_v {
+                        min_v = val;
                         min_t = t;
                     }
                 }
@@ -146,7 +146,7 @@ impl YinPitchTracker {
         let confidence = (1.0 - cmnd_val).clamp(0.0, 1.0);
 
         // Step 4: Parabolic interpolation for sub-sample period accuracy.
-        let refined_tau = if best_tau > 1 && best_tau + 1 <= tau_max {
+        let refined_tau = if best_tau > 1 && best_tau < tau_max {
             let s0 = self.diff_buf[best_tau - 1];
             let s1 = self.diff_buf[best_tau];
             let s2 = self.diff_buf[best_tau + 1];

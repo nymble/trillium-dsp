@@ -11,4 +11,3 @@ repository.workspace = true
 authors.workspace = true
 
 [dependencies]
-trillium-dsp = { path = "../trillium-dsp" }
