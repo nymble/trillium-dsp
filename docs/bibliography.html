@@ -58,6 +58,25 @@
   <li>holofermes. <em>jamkey</em> (MIT-licensed C99 real-time musical key detector). Evaluated as a reference for HPCP front ends, dual key profiles, and streaming hysteresis. <a href="https://github.com/holofermes/jamkey">github.com/holofermes/jamkey</a></li>
 </ol>
 
+<h2>3. Sources by Algorithm</h2>
+<p>This table maps each algorithm to the bibliography entries that inform its design.</p>
+<table>
+  <thead>
+    <tr><th>Algorithm</th><th>Sources</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Analysis windows, radix-2 FFT, CIC decimation, SDR demodulation</td><td>Lyons (2010)</td></tr>
+    <tr><td>TPT state-variable filter</td><td>Zavalishin (2018)</td></tr>
+    <tr><td>YIN fundamental pitch tracking</td><td>de Cheveign&eacute; &amp; Kawahara (2002); McLeod &amp; Wyvill (2005); Noll (1967)</td></tr>
+    <tr><td>HPCP chroma extraction</td><td>G&oacute;mez (2006); Essentia HPCP reference; jamkey</td></tr>
+    <tr><td>Chord template matching</td><td>Fujishima (1999); Lee &amp; Slaney (2006); Harte, Sandler &amp; Abdallah (2005); Capo; Moises Chord Finder</td></tr>
+    <tr><td>Key detection and Camelot notation</td><td>Krumhansl (1990); Temperley (1999); Albrecht &amp; Shanahan (2013); Sha'ath (2011); jamkey; Mixed In Key</td></tr>
+    <tr><td>Note display and tuning calibration</td><td>Korg CA-2; Peterson StroboClip</td></tr>
+    <tr><td>Pitch shifting and pitch correction (planned)</td><td>Laroche &amp; Dolson (1999); Antares AutoTune; Celemony Melodyne</td></tr>
+    <tr><td>pYIN, constant-Q transform, neural pitch estimation (planned)</td><td>Mauch &amp; Dixon (2014); Brown (1991); Kim et al. (2018); M&uuml;ller (2021)</td></tr>
+  </tbody>
+</table>
+
   </main>
   <footer class="site-footer">
   <p>Copyright &copy; 2026 Paul Lambert. Released under the <a href="https://github.com/nymble/trillium-dsp/blob/main/LICENSE">MIT License</a>. Source: <a href="https://github.com/nymble/trillium-dsp">github.com/nymble/trillium-dsp</a>.</p>

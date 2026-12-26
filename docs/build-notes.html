@@ -49,6 +49,16 @@
   </ul>
 </div>
 
+<h2>2026-12-25 &mdash; Universal iOS Simulator Slice</h2>
+<div class="card">
+  <h3>1. Simulator Architectures</h3>
+  <p>The first XCFramework packaged the iOS Simulator library for <code>arm64</code> only. Linking the Trillium Sense app for an <code>x86_64</code> simulator failed because no matching architecture was present. <code>scripts/build-xcframework.sh</code> now also builds the <code>x86_64-apple-ios</code> target and combines it with <code>aarch64-apple-ios-sim</code> using <code>lipo</code>, so the simulator slice is universal (<code>arm64</code> + <code>x86_64</code>), matching the universal macOS slice.</p>
+</div>
+<div class="card">
+  <h3>2. Documentation Coverage</h3>
+  <p>The Algorithms &amp; Diagrams page gained an algorithm catalog and individual descriptions for the analysis windows, FFT, biquad, state-variable filter, DC blocker, level meter, resampler, HPCP chroma, chord matching, key detection, and the planned algorithms, with block diagrams in the shared style for the multi-stage algorithms. The library structure inventory now links each module to its source file and design section, and the bibliography maps sources to algorithms.</p>
+</div>
+
   </main>
   <footer class="site-footer">
   <p>Copyright &copy; 2026 Paul Lambert. Released under the <a href="https://github.com/nymble/trillium-dsp/blob/main/LICENSE">MIT License</a>. Source: <a href="https://github.com/nymble/trillium-dsp">github.com/nymble/trillium-dsp</a>.</p>
