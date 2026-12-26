@@ -1,0 +1,4 @@
+module TrilliumDSPFFI {
+    header "trillium_dsp.h"
+    export *
+}

@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Paul Lambert
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "trillium-dsp"
+description = "Real-time core DSP primitives: windows, radix-2 FFT, filters, metering, resampling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]

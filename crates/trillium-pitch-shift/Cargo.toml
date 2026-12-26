@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Paul Lambert
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "trillium-pitch-shift"
+description = "Planned real-time phase-vocoder and PSOLA pitch shifting and pitch correction API"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+trillium-dsp = { path = "../trillium-dsp" }

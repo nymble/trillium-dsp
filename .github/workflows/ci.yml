@@ -1,0 +1,70 @@
+# Copyright (c) 2026 Paul Lambert
+# SPDX-License-Identifier: MIT
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-host:
+    name: Rust tests, clippy, docs & C ABI check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Run workspace tests
+        run: cargo test --workspace --all-targets
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Build Rustdoc
+        run: cargo doc --workspace --no-deps
+      - name: C99 header smoke test
+        run: |
+          cargo build -p trillium-dsp-ffi --release
+          cat << 'EOF' > /tmp/smoke.c
+          #include "trillium_dsp.h"
+          #include <assert.h>
+          #include <math.h>
+          int main(void) {
+            TrilliumAnalyzer *a = trillium_analyzer_new(48000.0f);
+            float buf[4096];
+            for (int i = 0; i < 4096; i++) buf[i] = 0.5f * sinf(6.2831853f * 440.0f * (float)i / 48000.0f);
+            trillium_analyzer_push_samples(a, buf, 4096);
+            TrilliumAnalysisSnapshotC s;
+            trillium_analyzer_snapshot(a, &s);
+            assert(s.pitch_detected == 1);
+            assert(s.midi_note == 69);
+            trillium_analyzer_free(a);
+            return 0;
+          }
+          EOF
+          cc -std=c99 -Icrates/trillium-dsp-ffi/include /tmp/smoke.c target/release/libtrillium_dsp_ffi.a -lm -lpthread -ldl -o /tmp/smoke
+          /tmp/smoke
+
+  apple-xcframework:
+    name: Apple XCFramework (iOS + Simulator + macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build TrilliumDSP.xcframework
+        run: |
+          chmod +x scripts/build-xcframework.sh
+          ./scripts/build-xcframework.sh build
+      - name: Verify XCFramework structure
+        run: |
+          test -f build/TrilliumDSP.xcframework/Info.plist
+          ls -la build/TrilliumDSP.xcframework
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrilliumDSP.xcframework
+          path: build/TrilliumDSP.xcframework
+          retention-days: 14

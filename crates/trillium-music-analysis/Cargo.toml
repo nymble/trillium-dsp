@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Paul Lambert
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "trillium-music-analysis"
+description = "Real-time pitch tracking (YIN), HPCP chroma, chord template matching, and key detection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+trillium-dsp = { path = "../trillium-dsp" }

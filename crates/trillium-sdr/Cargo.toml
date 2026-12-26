@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Paul Lambert
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "trillium-sdr"
+description = "Planned real-time SDR I/Q front-end, demodulation, and waterfall analysis API"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+trillium-dsp = { path = "../trillium-dsp" }

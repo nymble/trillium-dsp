@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports & Research — trillium-dsp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>trillium-dsp</a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="library-structure.html">Library Structure</a>
+      <a href="algorithms.html">Algorithms &amp; Diagrams</a>
+      <a href="bibliography.html">Bibliography</a>
+      <a href="reports.html" class="active">Reports</a>
+      <a href="build-notes.html">Build Notes</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<h1>Technical Reports &amp; Evaluations</h1>
+<p class="lead">Architecture evaluations and research reports guiding the design of <code>trillium-dsp</code> and its adoption across the Trillium ecosystem.</p>
+
+<h2>Report 1: Evaluation of jamkey (C99 Key Detection)</h2>
+<p><code>holofermes/jamkey</code> is a compact MIT-licensed C99 library (~720 lines in <code>core/jamkey.h</code> and <code>core/jamkey.c</code>) implementing real-time musical key detection using a 4096-point Hann-windowed radix-2 FFT, spectral peak picking (25 Hz&ndash;3.5 kHz), HPCP chroma, dual Albrecht &amp; Shanahan / Sha'ath profile correlation, and EMA hysteresis.</p>
+<ul>
+  <li><strong>Strengths</strong>: No heap allocation, libm-only footprint, dual key-profile blend, and clean streaming hysteresis.</li>
+  <li><strong>Limitations for Trillium</strong>: Covers musical key detection only (no note pitch tracking, no chord recognition, no shared filter/resampler primitives) and is written in C99 rather than Rust.</li>
+  <li><strong>Decision</strong>: Implement an independent, unified Rust core in <code>trillium-dsp</code> and <code>trillium-music-analysis</code> that shares a single FFT/HPCP front end across pitch, chroma, chord, and key modes, while adopting the proven dual-profile + hysteresis design pattern.</li>
+</ul>
+
+<h2>Report 2: Ecosystem Signal Processing Inventory &amp; Migration Paths</h2>
+<table>
+  <thead>
+    <tr><th>Repository</th><th>Current DSP Components</th><th>Migration / Reuse Opportunity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>nymble/trillium</code> (Trillium Sense)</td><td><code>motion-synth</code> (Rust <code>no_std</code>), TrillKit Swift synth voices &amp; CoreMIDI</td><td>Links <code>trillium-dsp-ffi</code> XCFramework for the cross-platform Analysis screen (iPhone, iPad, Mac); can later share TPT-SVF filters and pitch correction.</td></tr>
+    <tr><td><code>nymble/trillium-base</code></td><td><code>tbase-synth</code>, <code>tbased</code> EQ/biquads, PipeWire fabric, patch panel</td><td>Direct Rust dependency on <code>trillium-dsp</code> and <code>trillium-music-analysis</code> for patch-panel audio analysis, EQ/filter consolidation, and AI-module harmonic context.</td></tr>
+    <tr><td><code>nymble/zpod</code></td><td><code>zpod-voices</code>, <code>zpod-music-core</code>, <code>zpod-midi</code></td><td>Can reuse <code>trillium-dsp</code> filters, windows, and metering primitives under MIT without license friction.</td></tr>
+  </tbody>
+</table>
+
+<h2>Report 3: Real-Time Latency &amp; Memory Budget</h2>
+<ul>
+  <li><strong>Heap allocations per audio callback</strong>: <code>0</code>. All FFT twiddle tables, Hann window coefficients, 4096-sample ring buffer, YIN difference buffer, and 96 chord templates are allocated once in <code>MusicAnalyzer::new</code>.</li>
+  <li><strong>Memory footprint per analyzer instance</strong>: ~130 KB total (ring buffer 16 KB, FFT scratch + twiddles ~52 KB, YIN buffer 4 KB, chord templates ~6 KB, state &lt; 2 KB).</li>
+  <li><strong>Update cadence</strong>: 1024-sample hop = 21.3 ms at 48 kHz (46.8 Hz analysis rate), providing responsive visual metering and MIDI emission without saturating UI threads.</li>
+</ul>
+
+  </main>
+  <footer class="site-footer">
+  <p>Copyright &copy; 2026 Paul Lambert. Released under the <a href="https://github.com/nymble/trillium-dsp/blob/main/LICENSE">MIT License</a>. Source: <a href="https://github.com/nymble/trillium-dsp">github.com/nymble/trillium-dsp</a>.</p>
+</footer>
+</body>
+</html>

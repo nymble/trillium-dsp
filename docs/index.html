@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview — trillium-dsp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>trillium-dsp</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Overview</a>
+      <a href="library-structure.html">Library Structure</a>
+      <a href="algorithms.html">Algorithms &amp; Diagrams</a>
+      <a href="bibliography.html">Bibliography</a>
+      <a href="reports.html">Reports</a>
+      <a href="build-notes.html">Build Notes</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<h1>trillium-dsp</h1>
+<p class="lead">Portable, real-time-centric signal processing libraries in Rust for audio, musical analysis, pitch shifting, and software-defined radio (SDR). Zero heap allocation in the audio path, zero external runtime dependencies, C99 ABI, and Apple XCFramework packaging.</p>
+
+<div class="pill-row">
+  <span class="pill mit">MIT License</span>
+  <span class="pill ok">Real-time safe (0 allocs/frame)</span>
+  <span class="pill ok">Rust + C99 ABI + XCFramework</span>
+  <span class="pill ok">iOS &middot; iPadOS &middot; macOS &middot; Linux</span>
+</div>
+
+<h2>Current Capabilities</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Core DSP (<code>trillium-dsp</code>)</h3>
+    <p class="muted">Periodic analysis windows (Hann, Hamming, Blackman-Harris), in-place radix-2 Cooley-Tukey FFT with precomputed twiddles, parabolic peak refinement, RBJ biquad and TPT state-variable filters, DC blocker, RMS/peak dBFS meter, and streaming linear resampler.</p>
+  </div>
+  <div class="card">
+    <h3>Music Analysis (<code>trillium-music-analysis</code>)</h3>
+    <p class="muted">Real-time YIN fundamental pitch tracking with sub-sample parabolic interpolation and A4 calibration, 4096-point HPCP chroma extraction, 96-template chord recognition with hysteresis, and dual-profile key detection with Camelot notation.</p>
+  </div>
+  <div class="card">
+    <h3>C99 ABI &amp; Apple XCFramework (<code>trillium-dsp-ffi</code>)</h3>
+    <p class="muted">Opaque-handle C99 interface (<code>trillium_dsp.h</code>) with plain-struct snapshots and automated XCFramework builds targeting iOS device, iOS Simulator, and universal macOS.</p>
+  </div>
+</div>
+
+<h2>Planned Capabilities</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Pitch Shifting &amp; Correction (<code>trillium-pitch-shift</code>)</h3>
+    <p class="muted">API contract defined. Planned phase-vocoder (Laroche &amp; Dolson) and TD-PSOLA engines for chromatic and key-scale-locked real-time pitch correction with formant preservation.</p>
+  </div>
+  <div class="card">
+    <h3>Software-Defined Radio (<code>trillium-sdr</code>)</h3>
+    <p class="muted">API contract defined. Planned complex I/Q digital down-conversion, CIC/FIR decimation, AM/FM/SSB/CW demodulation, and real-time spectrum waterfall sharing the core FFT and filter crates.</p>
+  </div>
+  <div class="card">
+    <h3>Extended Music &amp; Spectral Analysis</h3>
+    <p class="muted">Planned pYIN Viterbi pitch smoothing, constant-Q transform (CQT) front end, onset/beat tracking, extended jazz chord vocabularies, and Trillium Base patch-panel audio/metadata streaming.</p>
+  </div>
+</div>
+
+<h2>Documentation Map</h2>
+<div class="grid">
+  <div class="card">
+    <h3><a href="library-structure.html">Library Structure</a></h3>
+    <p class="muted">Workspace crates, module inventory, dependency graph, C ABI packaging, and ecosystem migration notes.</p>
+  </div>
+  <div class="card">
+    <h3><a href="algorithms.html">Algorithms &amp; Diagrams</a></h3>
+    <p class="muted">Signal-processing designs, complexity/latency tradeoffs, and block-level SVG diagrams in one consistent style.</p>
+  </div>
+  <div class="card">
+    <h3><a href="bibliography.html">Bibliography</a></h3>
+    <p class="muted">Maintained academic literature and music-product reference bibliography backing every algorithm.</p>
+  </div>
+  <div class="card">
+    <h3><a href="reports.html">Reports &amp; Research</a></h3>
+    <p class="muted">Reference implementation evaluations (including jamkey), ecosystem DSP inventory, and real-time performance budgets.</p>
+  </div>
+  <div class="card">
+    <h3><a href="build-notes.html">Build Notes</a></h3>
+    <p class="muted">Engineering notes captured while building the repository, tuning thresholds, and verifying tests.</p>
+  </div>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <p>Copyright &copy; 2026 Paul Lambert. Released under the <a href="https://github.com/nymble/trillium-dsp/blob/main/LICENSE">MIT License</a>. Source: <a href="https://github.com/nymble/trillium-dsp">github.com/nymble/trillium-dsp</a>.</p>
+</footer>
+</body>
+</html>

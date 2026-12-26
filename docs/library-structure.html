@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Structure — trillium-dsp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>trillium-dsp</a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="library-structure.html" class="active">Library Structure</a>
+      <a href="algorithms.html">Algorithms &amp; Diagrams</a>
+      <a href="bibliography.html">Bibliography</a>
+      <a href="reports.html">Reports</a>
+      <a href="build-notes.html">Build Notes</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<h1>Library Structure</h1>
+<p class="lead">The workspace separates low-level numerical primitives, domain-specific real-time algorithms, and foreign-function packaging into small, independent MIT-licensed crates.</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crate dependency architecture">
+    <defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff5a1f"/>
+  </marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#9aa0a8"/>
+  </marker>
+</defs>
+    <rect x="20" y="95" width="180" height="64" rx="8" fill="#1c1f24" stroke="#ff5a1f" stroke-width="2"/>
+    <text x="110" y="122" fill="#eceae4" font-size="13" font-weight="700" text-anchor="middle">trillium-dsp</text>
+    <text x="110" y="142" fill="#9aa0a8" font-size="11" text-anchor="middle">FFT · Windows · Filters · Meter</text>
+
+    <rect x="270" y="20" width="215" height="60" rx="8" fill="#1c1f24" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="377" y="45" fill="#eceae4" font-size="13" font-weight="700" text-anchor="middle">trillium-music-analysis</text>
+    <text x="377" y="64" fill="#9aa0a8" font-size="11" text-anchor="middle">YIN · HPCP · Chord · Key</text>
+
+    <rect x="270" y="97" width="215" height="60" rx="8" fill="#1c1f24" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <text x="377" y="122" fill="#eceae4" font-size="13" font-weight="700" text-anchor="middle">trillium-pitch-shift</text>
+    <text x="377" y="141" fill="#9aa0a8" font-size="11" text-anchor="middle">Planned: Phase Vocoder / PSOLA</text>
+
+    <rect x="270" y="174" width="215" height="60" rx="8" fill="#1c1f24" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <text x="377" y="199" fill="#eceae4" font-size="13" font-weight="700" text-anchor="middle">trillium-sdr</text>
+    <text x="377" y="218" fill="#9aa0a8" font-size="11" text-anchor="middle">Planned: I/Q · DDC · Demod</text>
+
+    <rect x="555" y="20" width="135" height="60" rx="8" fill="#1c1f24" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="622" y="45" fill="#eceae4" font-size="13" font-weight="700" text-anchor="middle">trillium-dsp-ffi</text>
+    <text x="622" y="64" fill="#9aa0a8" font-size="11" text-anchor="middle">C99 ABI · XCFramework</text>
+
+    <rect x="720" y="20" width="125" height="60" rx="8" fill="#141619" stroke="#2a2e35" stroke-width="1.5"/>
+    <text x="782" y="45" fill="#eceae4" font-size="12" font-weight="600" text-anchor="middle">Trillium Sense</text>
+    <text x="782" y="64" fill="#9aa0a8" font-size="10.5" text-anchor="middle">iOS · iPadOS · macOS</text>
+
+    <rect x="555" y="115" width="290" height="60" rx="8" fill="#141619" stroke="#2a2e35" stroke-width="1.5"/>
+    <text x="700" y="140" fill="#eceae4" font-size="12" font-weight="600" text-anchor="middle">Trillium Base / zpod / External Rust &amp; C</text>
+    <text x="700" y="159" fill="#9aa0a8" font-size="10.5" text-anchor="middle">Direct Cargo git dependency (MIT)</text>
+
+    <line x1="200" y1="115" x2="268" y2="55" stroke="#ff5a1f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="200" y1="127" x2="268" y2="127" stroke="#ff5a1f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="200" y1="140" x2="268" y2="200" stroke="#ff5a1f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="485" y1="50" x2="553" y2="50" stroke="#ff5a1f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="690" y1="50" x2="718" y2="50" stroke="#9aa0a8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <line x1="485" y1="70" x2="553" y2="135" stroke="#9aa0a8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+  </svg>
+  <p class="diagram-caption">Figure 1. Workspace crate dependency graph. Solid borders indicate implemented crates; dashed amber borders indicate planned crates with defined public API stubs.</p>
+</div>
+
+<h2>Crate &amp; Module Inventory</h2>
+<table>
+  <thead>
+    <tr><th>Crate / Module</th><th>Status</th><th>Key Types &amp; Functions</th><th>Real-Time Guarantee</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>trillium-dsp::window</code></td><td><span class="pill ok">Implemented</span></td><td><code>WindowType</code>, <code>fill_window</code>, <code>apply_window</code>, <code>coherent_gain</code></td><td>0 heap allocs</td></tr>
+    <tr><td><code>trillium-dsp::fft</code></td><td><span class="pill ok">Implemented</span></td><td><code>Complex32</code>, <code>Radix2Fft</code>, <code>real_magnitude_spectrum</code>, <code>parabolic_peak</code></td><td>Precomputed twiddles; 0 allocs in transform</td></tr>
+    <tr><td><code>trillium-dsp::filter</code></td><td><span class="pill ok">Implemented</span></td><td><code>Biquad</code> (LP/HP/BP/EQ), <code>TptSvf</code>, <code>DcBlocker</code>, <code>OnePole</code></td><td>Stack-only value types</td></tr>
+    <tr><td><code>trillium-dsp::meter</code></td><td><span class="pill ok">Implemented</span></td><td><code>LevelMeter</code>, <code>LevelReading</code>, <code>linear_to_dbfs</code></td><td>Stack-only value types</td></tr>
+    <tr><td><code>trillium-dsp::resample</code></td><td><span class="pill ok">Implemented</span></td><td><code>LinearResampler</code></td><td>Stack-only streaming state</td></tr>
+    <tr><td><code>trillium-music-analysis::pitch</code></td><td><span class="pill ok">Implemented</span></td><td><code>YinPitchTracker</code>, <code>PitchEstimate</code>, <code>freq_to_pitch_estimate</code></td><td>Pre-allocated diff buffer; 0 allocs/frame</td></tr>
+    <tr><td><code>trillium-music-analysis::chroma</code></td><td><span class="pill ok">Implemented</span></td><td><code>HpcpExtractor</code> (4096-pt FFT, parabolic peaks, cos² bins)</td><td>Pre-allocated scratch; 0 allocs/frame</td></tr>
+    <tr><td><code>trillium-music-analysis::chord</code></td><td><span class="pill ok">Implemented</span></td><td><code>ChordDetector</code>, <code>ChordQuality</code> (96 templates), <code>ChordEstimate</code></td><td>Pre-built templates; 0 allocs/frame</td></tr>
+    <tr><td><code>trillium-music-analysis::key</code></td><td><span class="pill ok">Implemented</span></td><td><code>KeyDetector</code>, <code>KeyProfileKind</code>, <code>KeyEstimate</code>, Camelot codes</td><td>Fixed 12-bin EMA; 0 allocs/frame</td></tr>
+    <tr><td><code>trillium-music-analysis::analyzer</code></td><td><span class="pill ok">Implemented</span></td><td><code>MusicAnalyzer</code>, <code>AnalysisSnapshot</code></td><td>Fixed ring + hop scratch; 0 allocs in <code>push_samples</code></td></tr>
+    <tr><td><code>trillium-dsp-ffi</code></td><td><span class="pill ok">Implemented</span></td><td><code>trillium_dsp.h</code>, <code>module.modulemap</code>, <code>TrilliumDSP.xcframework</code></td><td>Plain C struct copy; 0 allocs in push/snapshot</td></tr>
+    <tr><td><code>trillium-pitch-shift</code></td><td><span class="pill planned">Planned</span></td><td><code>PitchShiftConfig</code>, <code>CorrectionTarget</code>, <code>PitchShifter</code> trait</td><td>Target: fixed OLA buffers, &lt; 25 ms latency</td></tr>
+    <tr><td><code>trillium-sdr</code></td><td><span class="pill planned">Planned</span></td><td><code>Complex32</code>, <code>DemodMode</code>, <code>SdrChannelConfig</code>, <code>IqDemodulator</code> trait</td><td>Target: block-streaming I/Q, 0 allocs</td></tr>
+  </tbody>
+</table>
+
+<h2>Packaging &amp; Ecosystem Integration</h2>
+<ul>
+  <li><strong>Rust workspaces (Trillium Base, zpod, external crates)</strong>: Depend directly on <code>trillium-dsp</code> or <code>trillium-music-analysis</code> via pinned Git revision in <code>Cargo.toml</code>. MIT licensing is compatible with both GPL-3.0-or-later and commercial dual-licensed codebases.</li>
+  <li><strong>Apple platforms (Trillium Sense on iOS, iPadOS, macOS)</strong>: Run <code>./scripts/build-xcframework.sh</code> on macOS to produce <code>TrilliumDSP.xcframework</code> containing static libraries for <code>aarch64-apple-ios</code>, <code>aarch64-apple-ios-sim</code>, and universal macOS (<code>arm64</code> + <code>x86_64</code>), paired with <code>trillium_dsp.h</code> and <code>module.modulemap</code>.</li>
+  <li><strong>C / C++ / Embedded Linux</strong>: Link <code>libtrillium_dsp_ffi.a</code> against <code>crates/trillium-dsp-ffi/include/trillium_dsp.h</code>.</li>
+</ul>
+
+  </main>
+  <footer class="site-footer">
+  <p>Copyright &copy; 2026 Paul Lambert. Released under the <a href="https://github.com/nymble/trillium-dsp/blob/main/LICENSE">MIT License</a>. Source: <a href="https://github.com/nymble/trillium-dsp">github.com/nymble/trillium-dsp</a>.</p>
+</footer>
+</body>
+</html>

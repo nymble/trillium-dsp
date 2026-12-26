@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Paul Lambert
+# SPDX-License-Identifier: MIT
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/trillium-dsp",
+    "crates/trillium-music-analysis",
+    "crates/trillium-pitch-shift",
+    "crates/trillium-sdr",
+    "crates/trillium-dsp-ffi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/nymble/trillium-dsp"
+authors = ["Paul Lambert"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

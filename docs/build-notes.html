@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Notes — trillium-dsp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>trillium-dsp</a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="library-structure.html">Library Structure</a>
+      <a href="algorithms.html">Algorithms &amp; Diagrams</a>
+      <a href="bibliography.html">Bibliography</a>
+      <a href="reports.html">Reports</a>
+      <a href="build-notes.html" class="active">Build Notes</a>
+    </div>
+  </nav>
+  <main class="container">
+    
+<h1>Engineering Build Notes</h1>
+<p class="lead">Design decisions, numerical tuning notes, and verification results recorded during the initial construction of <code>nymble/trillium-dsp</code>.</p>
+
+<h2>2026-12-25 — Initial Workspace, Core DSP, Music Analysis &amp; C ABI</h2>
+<div class="card">
+  <h3>1. Zero-Dependency Pure Rust Core</h3>
+  <p>Implemented <code>trillium-dsp</code> and <code>trillium-music-analysis</code> with zero external Cargo dependencies. This eliminates transitive supply-chain risk, keeps release static libraries small across four Apple architectures, and simplifies future <code>no_std</code> embedded ports.</p>
+</div>
+
+<div class="card">
+  <h3>2. Triad vs. Seventh-Chord Cosine Normalization</h3>
+  <p>In <code>ChordDetector</code>, each of the 96 chord templates (12 roots &times; 8 qualities) is L2-normalized. For a pure minor triad (3 tones), cosine similarity against the triad template is 1.0 versus 0.866 against the corresponding minor-7th template; for a 4-tone minor-7th chord, the minor-7th template scores 1.0 versus 0.866 for the triad. This prevents systematic bias toward either triads or tetrads without ad-hoc penalties.</p>
+</div>
+
+<div class="card">
+  <h3>3. Dual-Timescale Chroma Smoothing</h3>
+  <p>Chords require fast responsiveness (&tau; = 260 ms EMA, 160 ms hysteresis) so harmonic changes track live playing, whereas musical keys require multi-second harmonic context (&tau; = 3.2 s EMA, 1.2 s hysteresis with a 0.04 Pearson correlation margin) so individual passing chords do not cause relative major/minor flicker.</p>
+</div>
+
+<div class="card">
+  <h3>4. Verification Results</h3>
+  <ul>
+    <li><code>cargo test --workspace --all-targets</code>: 15/15 tests passing across <code>trillium-dsp</code> (8), <code>trillium-music-analysis</code> (6), and <code>trillium-dsp-ffi</code> (1).</li>
+    <li><code>cargo clippy --workspace --all-targets -- -D warnings</code>: clean, 0 warnings.</li>
+    <li>YIN synthetic tone accuracy: A3 (220 Hz) and A4 (440 Hz) tracked within &lt; 1 cent; detuned A3 +15&cent; tracked within &lt; 2 cents.</li>
+    <li>End-to-end synthetic progression (Am &rarr; Dm &rarr; E7 &rarr; Am): correctly identifies chords, resolves key as <code>A minor</code> (Camelot <code>8A</code>), and passes C99 static-library smoke test (<code>440.02 Hz</code>, <code>+0.07&cent;</code>).</li>
+  </ul>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <p>Copyright &copy; 2026 Paul Lambert. Released under the <a href="https://github.com/nymble/trillium-dsp/blob/main/LICENSE">MIT License</a>. Source: <a href="https://github.com/nymble/trillium-dsp">github.com/nymble/trillium-dsp</a>.</p>
+</footer>
+</body>
+</html>

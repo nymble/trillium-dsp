@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Paul Lambert
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "trillium-dsp-ffi"
+description = "C99 ABI and Apple XCFramework bridge for trillium-dsp and trillium-music-analysis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "trillium_dsp_ffi"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+trillium-dsp = { path = "../trillium-dsp" }
+trillium-music-analysis = { path = "../trillium-music-analysis" }
